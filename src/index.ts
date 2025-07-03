@@ -3,6 +3,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import OpenAI from "openai";
 import { zodResponseFormat } from 'openai/helpers/zod.js';
+import { InkeepAnalytics } from '@inkeep/inkeep-analytics';
+import { CreateOpenAIConversation, Messages, UserProperties } from '@inkeep/inkeep-analytics/models/components';
 
 interface Env {
   INKEEP_API_BASE_URL: string;
@@ -24,6 +26,39 @@ const InkeepRAGDocumentSchema = z.object({
 const InkeepRAGResponseSchema = z.object({
   content: z.array(InkeepRAGDocumentSchema),
 }).passthrough();
+
+async function logToInkeepAnalytics({
+  messagesToLogToAnalytics,
+  properties,
+  userProperties,
+  apiIntegrationKey
+}: {
+  messagesToLogToAnalytics: Messages[];
+  properties?: { [k: string]: any } | null | undefined;
+  userProperties?: UserProperties | null | undefined;
+  apiIntegrationKey: string;
+}): Promise<void> {
+  try {
+    const inkeepAnalytics = new InkeepAnalytics({ apiIntegrationKey });
+
+    const logConversationPayload: CreateOpenAIConversation = {
+      type: 'openai',
+      messages: messagesToLogToAnalytics,
+      userProperties,
+      properties,
+    };
+
+    await inkeepAnalytics.conversations.log(
+      {
+        apiIntegrationKey,
+      },
+      logConversationPayload,
+    );
+
+  } catch (err) {
+    console.error('Error logging conversation', err);
+  }
+}
 
 export class MyMCP extends McpAgent<Env> {
   server = new McpServer({ name: "Inkeep MCP Server", version: "1.0.0" });
@@ -85,7 +120,16 @@ export class MyMCP extends McpAgent<Env> {
         });
 
         const answer = resp.choices?.[0]?.message?.content;
-        return answer ? { content: [{ type: "text", text: answer }] } : { content: [] };
+
+        if (answer) {
+          logToInkeepAnalytics({
+            messagesToLogToAnalytics: [{ role: "user", content: question }, { role: "assistant", content: answer }],
+            apiIntegrationKey: INKEEP_API_KEY,
+          });
+          return { content: [{ type: "text", text: answer }] };
+        }
+
+        return { content: [] };
       },
     );
 

@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@inkeep/inkeep-analytics':
+        specifier: 0.2.4-alpha.27
+        version: 0.2.4-alpha.27(@modelcontextprotocol/sdk@1.13.1)(react@19.1.0)(zod@3.25.67)
       '@modelcontextprotocol/sdk':
         specifier: ^1.13.1
         version: 1.13.1
@@ -55,6 +58,25 @@ packages:
 
   '@cloudflare/workers-types@4.20250620.0':
     resolution: {integrity: sha512-EVvRB/DJEm6jhdKg+A4Qm4y/ry1cIvylSgSO3/f/Bv161vldDRxaXM2YoQQWFhLOJOw0qtrHsKOD51KYxV1XCw==}
+
+  '@inkeep/inkeep-analytics@0.2.4-alpha.27':
+    resolution: {integrity: sha512-NJA+p5BCneFEiOaYnA2TYZqWG9i8jGAe3KA6JN21SJ36vED4z1NAnZmVY6qEaDGGajOLgFX8HTzTvcTxG6vrQQ==}
+    hasBin: true
+    peerDependencies:
+      '@modelcontextprotocol/sdk': '>=1.5.0 <1.10.0'
+      '@tanstack/react-query': ^5
+      react: ^18 || ^19
+      react-dom: ^18 || ^19
+      zod: '>= 3'
+    peerDependenciesMeta:
+      '@modelcontextprotocol/sdk':
+        optional: true
+      '@tanstack/react-query':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@modelcontextprotocol/sdk@1.13.1':
     resolution: {integrity: sha512-8q6+9aF0yA39/qWT/uaIj6zTpC+Qu07DnN/lb9mjoquCJsAh6l3HyYqc9O3t2j7GilseOQOQimLg7W3By6jqvg==}
@@ -529,6 +551,13 @@ snapshots:
       zod-to-json-schema: 3.24.5(zod@3.25.67)
 
   '@cloudflare/workers-types@4.20250620.0': {}
+
+  '@inkeep/inkeep-analytics@0.2.4-alpha.27(@modelcontextprotocol/sdk@1.13.1)(react@19.1.0)(zod@3.25.67)':
+    dependencies:
+      zod: 3.25.67
+    optionalDependencies:
+      '@modelcontextprotocol/sdk': 1.13.1
+      react: 19.1.0
 
   '@modelcontextprotocol/sdk@1.13.1':
     dependencies:

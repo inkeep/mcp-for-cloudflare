@@ -15,6 +15,11 @@ This MCP server exposes two main tools:
 - 🤖 **AI Q&A**: Get answers from an AI assistant trained on Inkeep documentation
 - 🔒 **Secure**: API keys stored as encrypted secrets
 - 📊 **Structured Responses**: Uses Zod schemas for type-safe API responses
+- 📈 **Analytics Integration**: Logs interactions to Inkeep analytics for insights
+
+## Using Inkeep Analytics
+
+This sample app logs the user question and the assistant response to Inkeep analytics using the [inkeep-analytics-typescript sdk](https://github.com/inkeep/inkeep-analytics-typescript)
 
 ## Prerequisites
 
