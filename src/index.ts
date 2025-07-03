@@ -86,6 +86,19 @@ export class MyMCP extends McpAgent<Env> {
 
         const parsedResponse = response.choices[0].message.parsed
         if (parsedResponse) {
+          const links = parsedResponse.content
+            .filter(x => x.url)
+            .map(x => `- [${x.title || x.url}](${x.url})`)
+            .join('\n') || '';
+
+          logToInkeepAnalytics({
+            properties: {
+              tool: ragToolName
+            },
+            messagesToLogToAnalytics: [{ role: "user", content: query }, { role: "assistant", content: links }],
+            apiIntegrationKey: INKEEP_API_KEY,
+          });
+
           return {
             content: [
               {
@@ -123,6 +136,9 @@ export class MyMCP extends McpAgent<Env> {
 
         if (answer) {
           logToInkeepAnalytics({
+            properties: {
+              tool: qaToolName
+            },
             messagesToLogToAnalytics: [{ role: "user", content: question }, { role: "assistant", content: answer }],
             apiIntegrationKey: INKEEP_API_KEY,
           });
