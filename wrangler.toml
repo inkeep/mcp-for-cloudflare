@@ -1,0 +1,20 @@
+name = "inkeep-mcp-server"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+type = "module"
+
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "MyMCP"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MyMCP"]
+
+[vars]
+INKEEP_API_BASE_URL = "https://api.inkeep.com/v1"
+
+[observability]
+enabled = true
+head_sampling_rate = 1 # optional. default = 1.
